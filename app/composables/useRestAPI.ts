@@ -1,0 +1,36 @@
+export const useRestAPI = <DataT>(endpoint: string) => {
+  const pagination = (query: Record<string, any> = {}) => {
+    return useIFetch<ListPage<DataT>>(endpoint, { query });
+  };
+  const paginationPost = (
+    query: Record<string, any> = {},
+    body: Record<string, any> = {},
+  ) => {
+    return useIFetch<ListPage<DataT>>(endpoint, {
+      method: "POST",
+      query,
+      body,
+    });
+  };
+  const all = (query: Record<string, any> = {}) => {
+    return useIFetch<DataT[]>(endpoint, { query });
+  };
+  const one = (id: string | number, query?: Record<string, any>) => {
+    const options = query ? { query } : {};
+    return useIFetch<DataT>(`${endpoint}/${id}`, options);
+  };
+  const create = (body: Record<string, any> | FormData) => {
+    return useIFetch<DataT>(endpoint, { method: "POST", body, watch: false });
+  };
+  const update = (id: number, body: Record<string, any> | FormData) => {
+    return useIFetch<DataT>(`${endpoint}/${id}`, {
+      method: "PUT",
+      body,
+      watch: false,
+    });
+  };
+  const destroy = (id: number) => {
+    return useIFetch(`${endpoint}/${id}`, { method: "DELETE", watch: false });
+  };
+  return { pagination, paginationPost, all, create, one, update, destroy };
+};

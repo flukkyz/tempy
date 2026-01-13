@@ -1,0 +1,59 @@
+:root {
+  --ck-border-radius: 6px;
+}
+.ck-content {
+  overflow: auto;
+  & .image {
+    margin: 0.2em auto !important;
+  }
+
+  & .image-style-side {
+    float: right;
+    margin-left: var(--ck-image-style-spacing);
+  }
+
+  & .image-style-align-left {
+    float: left;
+    margin-right: var(--ck-image-style-spacing);
+  }
+
+  & .image-style-align-center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  & .image-style-align-right {
+    float: right;
+    margin-left: var(--ck-image-style-spacing);
+  }
+
+  & .text-tiny {
+    font-size: 0.7em;
+  }
+
+  & .text-small {
+    font-size: 0.85em;
+  }
+
+  & .text-big {
+    font-size: 1.4em;
+  }
+
+  & .text-huge {
+    font-size: 1.8em;
+  }
+}
+.ck.ck-powered-by {
+  display: none !important;
+}
+.ck.ck-dialog-overlay {
+  background-color: transparent !important;
+}
+.ck-body-wrapper {
+  z-index: 1300 !important;
+}
+.ck-editor__editable_inline:not(.ck-comment__input *) {
+  min-height: 300px;
+  /* height: 300px; */
+  /* overflow-y: auto; */
+}
